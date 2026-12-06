@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>答案之书</title>
+    <style>
+        body {
+            background-color: #2fcfff;
+            color: #eee;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .book {
+            background: #293f7c;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(173, 230, 255, 0.5);
+            text-align: center;
+            max-width: 80%;
+            width: 400px;
+            border: 2px solid #97c6ff;
+        }
+        h1 {
+            font-size: 24px;
+            color: #e94560;
+            margin-bottom: 20px;
+        }
+        #answer {
+            font-size: 18px;
+            min-height: 60px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            transition: opacity 0.3s;
+        }
+        button {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.3s;
+        }
+        button:hover {
+            background: #ff2e4d;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="book">
+    <h1>📖 答案之书</h1>
+    <div id="answer">在心中默念你的问题，然后点击搜寻答案...</div>
+    <button onclick="getAnswer()">搜寻答案</button>
+</div>
+
+<script>
+    const answers = [
+        "问你妈妈", "勇敢去做", "你行你上", "一路走好", "Are you okay?",
+        "看来人类文明这次凶多吉少了", "递归连接大脑，深搜代替思考", "请先登录",
+        "问你爸爸", "问你列祖列宗", "问秦始皇", "祝你rp++，重点是《祝》",
+        "请佩戴上您的大脑，并开启深度思考模式", "你咋不上天，和太阳肩并肩",
+        "先这样再那样最后这样就行了", "先这样再那样最后这样就ok了",
+        "正在判断您的问题是否是问题，预估时间：2000 years later",
+        "你这让我很难办那", "沉痛悼念", "相信自己", "时机未到，再等等",
+        "答案就在你心里", "别想了，去睡觉", "别想了，想多了伤心伤神又伤身",
+        "人是铁饭是钢", "Can you say loudly?", "Isn't this 千禧年 most difficult problem?",
+        "Can you shout out you question?", "在等等吧，马上系统就能自己买火车票回老家了",
+        "See you later!", "请记住，人类最高级的地方不是你的大脑，而是你那纯洁而又智慧的眼神",
+        "持续更新中，尽请期待", "您拨打的用户正在通话中，请稍后再拨。",
+        "您好，郑州八院……", "你图什么", "要不我帮你求个最短路，然后你自己打车去找doctor咨询一下？",
+        "设一个未知数x", "你只要把三角形所有的心都看一遍，答案就会出现在你的心里",
+        "要不我帮你买张机票，你去英国量下海岸线长度"
+    ];
+
+    function getAnswer() {
+        const answerDiv = document.getElementById('answer');
+        answerDiv.style.opacity = 0; // 淡出
+        
+        setTimeout(() => {
+            const randomIndex = Math.floor(Math.random() * answers.length);
+            answerDiv.innerText = answers[randomIndex];
+            answerDiv.style.opacity = 1; // 淡入
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
